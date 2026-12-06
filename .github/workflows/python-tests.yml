@@ -1,3 +1,4 @@
+
 # AI Career Opportunity Agent
 # An Obtainable AI™ Product Initiative
 # Product Owner: Rena Cummings
@@ -32,10 +33,10 @@ jobs:
     steps:
 
       - name: Checkout GitHub Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Configure Python Environment
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -65,3 +66,5 @@ jobs:
           echo "Framework: Python unittest" >> "$GITHUB_STEP_SUMMARY"
           echo "Environment: Python 3.12" >> "$GITHUB_STEP_SUMMARY"
           echo "Product: Obtainable AI" >> "$GITHUB_STEP_SUMMARY"
+
+         
