@@ -1,0 +1,67 @@
+# AI Career Opportunity Agent
+# An Obtainable AI™ Product Initiative
+# Product Owner: Rena Cummings
+# Continuous Integration and Automated Testing
+
+name: AI Career Opportunity Agent CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  automated-testing:
+
+    name: Python Functional and Governance Tests
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 10
+
+    steps:
+
+      - name: Checkout GitHub Repository
+        uses: actions/checkout@v4
+
+      - name: Configure Python Environment
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Upgrade Python Package Manager
+        run: python -m pip install --upgrade pip
+
+      - name: Install Project Dependencies
+        run: |
+          if [ -f requirements.txt ]; then
+            python -m pip install -r requirements.txt
+          fi
+
+      - name: Validate Python Syntax
+        run: |
+          python -m compileall -q agents database tests
+
+      - name: Execute Functional Tests
+        run: |
+          python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Generate Testing Summary
+        if: always()
+        run: |
+          echo "## AI Career Opportunity Agent" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Automated Testing Results" >> "$GITHUB_STEP_SUMMARY"
+          echo "Build status: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Framework: Python unittest" >> "$GITHUB_STEP_SUMMARY"
+          echo "Environment: Python 3.12" >> "$GITHUB_STEP_SUMMARY"
+          echo "Product: Obtainable AI" >> "$GITHUB_STEP_SUMMARY"
