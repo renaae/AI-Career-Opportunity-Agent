@@ -1,0 +1,96 @@
+
+# AI Career Opportunity Agent
+# An Obtainable AI™ Product Initiative
+# Product Owner: Rena Cummings
+# Automated Security and Vulnerability Testing
+
+name: AI Career Opportunity Agent Security
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  security-testing:
+
+    name: Automated Security and Governance Testing
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    steps:
+
+      - name: Checkout GitHub Repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Configure Python Environment
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Upgrade Python Package Manager
+        run: python -m pip install --upgrade pip
+
+      - name: Install Project Dependencies
+        run: |
+          if [ -f requirements.txt ]; then
+            python -m pip install -r requirements.txt
+          fi
+
+      - name: Install Security Testing Tools
+        run: |
+          python -m pip install bandit pip-audit
+
+      - name: Python Security Analysis
+        if: ${{ !cancelled() }}
+        run: |
+          python -m bandit -r agents database -ll
+
+      - name: Dependency Vulnerability Scan
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f requirements.txt ]; then
+            python -m pip_audit -r requirements.txt
+          else
+            python -m pip_audit
+          fi
+
+      - name: Secret Detection
+        if: ${{ !cancelled() }}
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/repo:ro" \
+            zricethezav/gitleaks:v8.24.3 \
+            git /repo --redact --verbose
+
+      - name: Responsible AI Governance Tests
+        if: ${{ !cancelled() }}
+        run: |
+          python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Generate Security Testing Summary
+        if: always()
+        run: |
+          echo "## AI Career Opportunity Agent" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Automated Security Testing" >> "$GITHUB_STEP_SUMMARY"
+          echo "Security status: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Static Analysis: Bandit" >> "$GITHUB_STEP_SUMMARY"
+          echo "Dependency Scanning: pip-audit" >> "$GITHUB_STEP_SUMMARY"
+          echo "Secret Detection: Gitleaks" >> "$GITHUB_STEP_SUMMARY"
+          echo "Governance Testing: Python unittest" >> "$GITHUB_STEP_SUMMARY"
+          echo "Product: Obtainable AI" >> "$GITHUB_STEP_SUMMARY"
