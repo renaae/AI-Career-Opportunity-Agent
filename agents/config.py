@@ -34,7 +34,16 @@ PREFERRED_TIME_ZONES = [
 # TARGET JOB TITLES
 # ==========================================
 
+TARGET_JOB_TITLES = [ # ==========================================
+# TARGET JOB TITLES
+# ==========================================
+
 TARGET_JOB_TITLES = [
+
+    # AI Product Management
+    "AI Product Manager",
+    "Senior AI Product Manager",
+    "Principal AI Product Manager",
     "Associate AI Product Manager",
     "Artificial Intelligence Product Manager",
     "Machine Learning Product Manager",
@@ -48,24 +57,75 @@ TARGET_JOB_TITLES = [
     "Product Manager Machine Learning",
     "Product Manager Generative AI",
     "AI Platform Product Manager",
-    "AI Solutions Product Manager"
-    "AI Product Manager",
-    "Principal AI Product Manager",
+    "AI Solutions Product Manager",
+
+    # AI Project and Program Management
     "AI Program Manager",
     "AI Project Manager",
+    "AI Technical Program Manager",
     "AI Transformation Program Manager",
-    "Machine Learning Product Manager",
+    "AI Transformation Manager",
+    "Machine Learning Program Manager",
+    "AI Implementation Manager",
+    "AI Delivery Manager",
+    "AI Program Lead",
+
+    # Technical Product and Program Management
     "Technical Product Manager",
+    "Senior Technical Product Manager",
     "Technical Program Manager",
     "Senior Technical Program Manager",
+    "Technical Project Manager",
+    "Senior Technical Project Manager",
+    "Technology Program Manager",
+    "Technology Project Manager",
+    "Digital Transformation Program Manager",
+
+    # Cybersecurity and Cloud Security
+    "Cybersecurity Project Manager",
+    "Senior Cybersecurity Project Manager",
     "Cybersecurity Program Manager",
+    "Cyber Security Project Manager",
+    "Cyber Security Program Manager",
     "Security Project Manager",
     "Security Program Manager",
+    "Security Technical Program Manager",
+    "Information Security Project Manager",
+    "Information Security Program Manager",
+    "Cloud Security Project Manager",
+    "Cloud Security Program Manager",
+    "Security Operations Program Manager",
+    "AI Security Project Manager",
     "AI Security Program Manager",
+    "Product Security Program Manager",
+
+    # AI Governance and Responsible AI
     "AI Governance Program Manager",
+    "AI Governance Manager",
     "Responsible AI Program Manager",
-   
+    "Responsible AI Manager",
+    "AI Risk Manager",
+    "AI Compliance Manager",
+    "AI Safety Program Manager",
+
+    # Manufacturing and Supply Chain
+    "Manufacturing Technology Program Manager",
+    "Supply Chain Technology Product Manager",
+    "Supply Chain Product Manager",
+    "Manufacturing Product Manager",
+    "Supply Chain Program Manager",
+
+    # Leadership
+    "Director of AI Transformation",
+    "Director of AI Product Management",
+    "Director of Technical Program Management",
+    "Director of Cybersecurity",
+    "Director of AI Governance",
+    "Director of Responsible AI",
+    "Head of AI Product",
+    "Head of AI Governance"
 ]
+   ]
 
 # ==========================================
 # TARGET PROFESSIONAL SKILLS
