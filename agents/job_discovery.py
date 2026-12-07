@@ -1,22 +1,30 @@
+
 """
 AI Career Opportunity Agent
 An Obtainable AI™ Product Initiative
 
 Product Owner: Rena Cummings
 Component: Job Discovery Agent
-Version: 1.0
+Version: 1.1
+
+Security Remediation:
+Bandit B310 / CWE-22
+HTTPS enforcement and approved endpoint validation.
 """
 
 import json
 import re
+import http.client
 
-from urllib.request import Request, urlopen
-from urllib.error import URLError
+from urllib.parse import urlsplit
 
 from agents.config import TARGET_JOB_TITLES
 
 
 class JobDiscoveryAgent:
+
+    APPROVED_HOST = "remotive.com"
+    APPROVED_PATH = "/api/remote-jobs"
 
     def __init__(self):
 
@@ -27,37 +35,112 @@ class JobDiscoveryAgent:
         self.target_titles = TARGET_JOB_TITLES
 
     # ======================================
+    # SECURITY VALIDATION
+    # ======================================
+
+    def validate_api_url(self, url):
+
+        parsed = urlsplit(url)
+
+        if (
+            parsed.scheme != "https"
+            or parsed.netloc != self.APPROVED_HOST
+            or parsed.path != self.APPROVED_PATH
+            or parsed.query
+            or parsed.fragment
+        ):
+            raise ValueError(
+                "Unauthorized job discovery API URL."
+            )
+
+        return parsed
+
+    # ======================================
     # RETRIEVE JOB OPPORTUNITIES
     # ======================================
 
     def fetch_jobs(self):
 
-        request = Request(
-            self.api_url,
-            headers={
-                "User-Agent": "AI-Career-Opportunity-Agent/1.0",
-                "Accept": "application/json"
-            }
-        )
+        connection = None
 
         try:
 
-            with urlopen(request, timeout=30) as response:
+            parsed = self.validate_api_url(
+                self.api_url
+            )
 
-                data = json.load(response)
+            connection = http.client.HTTPSConnection(
+                self.APPROVED_HOST,
+                timeout=30
+            )
+
+            connection.request(
+                "GET",
+                parsed.path,
+                headers={
+                    "User-Agent":
+                        "AI-Career-Opportunity-Agent/1.1",
+                    "Accept": "application/json"
+                }
+            )
+
+            response = connection.getresponse()
+
+            # Redirects and unsuccessful responses
+            # are rejected rather than followed.
+
+            if response.status != 200:
+
+                raise ValueError(
+                    f"Unexpected HTTP status: "
+                    f"{response.status}"
+                )
+
+            # Limit response size to 20 MiB.
+
+            max_size = 20 * 1024 * 1024
+
+            raw_data = response.read(max_size + 1)
+
+            if len(raw_data) > max_size:
+
+                raise ValueError(
+                    "API response exceeds size limit."
+                )
+
+            data = json.loads(raw_data)
+
+            if not isinstance(data, dict):
+
+                raise ValueError(
+                    "Invalid API response format."
+                )
 
             jobs = data.get("jobs", [])
 
             if not isinstance(jobs, list):
-                raise ValueError("Invalid job response.")
+
+                raise ValueError(
+                    "Invalid job response."
+                )
 
             return jobs
 
-        except (URLError, ValueError, TimeoutError) as error:
+        except (
+            OSError,
+            ValueError,
+            http.client.HTTPException
+        ) as error:
 
             raise RuntimeError(
                 f"Job discovery request failed: {error}"
             ) from error
+
+        finally:
+
+            if connection is not None:
+
+                connection.close()
 
     # ======================================
     # JOB TITLE MATCHING
@@ -79,7 +162,11 @@ class JobDiscoveryAgent:
 
             target_title = self.normalize_title(target)
 
-            if f" {target_title} " in f" {normalized} ":
+            if (
+                target_title
+                and f" {target_title} "
+                in f" {normalized} "
+            ):
                 return True
 
         return False
@@ -183,15 +270,19 @@ if __name__ == "__main__":
             print("Company:", job["company"])
             print("Location:", job["location"])
             print("Employment:", job["employment_type"])
+
             print(
                 "Published Salary:",
                 job["salary_raw"] or "Not disclosed"
             )
+
             print(
                 "Publication Date:",
                 job["publication_date"]
             )
+
             print("Source:", job["source"])
+
             print(
                 "Application URL:",
                 job["application_url"]
