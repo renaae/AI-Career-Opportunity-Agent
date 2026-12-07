@@ -35,8 +35,21 @@ PREFERRED_TIME_ZONES = [
 # ==========================================
 
 TARGET_JOB_TITLES = [
+    "Associate AI Product Manager",
+    "Artificial Intelligence Product Manager",
+    "Machine Learning Product Manager",
+    "ML Product Manager",
+    "Generative AI Product Manager",
+    "Agentic AI Product Manager",
+    "Technical AI Product Manager",
+    "Product Manager AI",
+    "Product Manager AI ML",
+    "Product Manager Artificial Intelligence",
+    "Product Manager Machine Learning",
+    "Product Manager Generative AI",
+    "AI Platform Product Manager",
+    "AI Solutions Product Manager"
     "AI Product Manager",
-    "Senior AI Product Manager",
     "Principal AI Product Manager",
     "AI Program Manager",
     "AI Project Manager",
@@ -51,10 +64,7 @@ TARGET_JOB_TITLES = [
     "AI Security Program Manager",
     "AI Governance Program Manager",
     "Responsible AI Program Manager",
-    "Director of AI Transformation",
-    "Director of AI Product Management",
-    "Director of Technical Program Management",
-    "Director of Cybersecurity"
+   
 ]
 
 # ==========================================
