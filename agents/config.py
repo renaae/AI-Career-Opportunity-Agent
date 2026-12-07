@@ -11,7 +11,7 @@ Version: 1.0
 # SALARY CONFIGURATION
 # ==========================================
 
-MIN_ANNUAL_SALARY = 200000
+MIN_ANNUAL_SALARY = 100000
 SALARY_CURRENCY = "USD"
 COMPENSATION_TYPE = "base_salary"
 
