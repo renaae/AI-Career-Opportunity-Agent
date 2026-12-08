@@ -34,10 +34,6 @@ PREFERRED_TIME_ZONES = [
 # TARGET JOB TITLES
 # ==========================================
 
-TARGET_JOB_TITLES = [ # ==========================================
-# TARGET JOB TITLES
-# ==========================================
-
 TARGET_JOB_TITLES = [
 
     # AI Product Management
