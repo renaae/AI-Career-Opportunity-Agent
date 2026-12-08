@@ -1,11 +1,15 @@
 
+
 """
 AI Career Opportunity Agent
 An Obtainable AI™ Product Initiative
 
 Product Owner: Rena Cummings
 Component: Live API Validation
-Version: 1.0
+Version: 1.1
+
+Enhancement:
+Job Discovery Diagnostics and Rejection Reporting
 """
 
 import os
@@ -46,13 +50,24 @@ class TestLiveJobDiscovery(unittest.TestCase):
             )
 
         print("\nLIVE API VALIDATION")
+
+        print(
+            "Configured job titles:",
+            len(cls.agent.target_titles)
+        )
+
         print("Total jobs:", len(cls.raw_jobs))
         print("Matched jobs:", len(cls.matched_jobs))
+
         print(
             "Response time:",
             round(cls.response_time, 3),
             "seconds"
         )
+
+    # ======================================
+    # API CONNECTION TESTS
+    # ======================================
 
     def test_live_api_connection(self):
 
@@ -71,6 +86,10 @@ class TestLiveJobDiscovery(unittest.TestCase):
         self.assertLessEqual(
             self.response_time, 60
         )
+
+    # ======================================
+    # JOB MATCHING TESTS
+    # ======================================
 
     def test_job_title_matching(self):
 
@@ -137,9 +156,127 @@ class TestLiveJobDiscovery(unittest.TestCase):
                 or "Salary not disclosed"
             )
 
+    # ======================================
+    # JOB DISCOVERY DIAGNOSTICS
+    # ======================================
+
+    def test_job_discovery_diagnostics(self):
+
+        print("\n" + "=" * 60)
+        print("JOB DISCOVERY DIAGNOSTICS")
+        print("=" * 60)
+
+        accepted = 0
+        rejected = 0
+        seen_jobs = set()
+
+        for number, raw_job in enumerate(
+            self.raw_jobs, start=1
+        ):
+
+            print("\n" + "-" * 60)
+            print("Job Number:", number)
+
+            if not isinstance(raw_job, dict):
+
+                rejected += 1
+
+                print("Result: REJECTED")
+                print("Reason: Invalid job record")
+
+                continue
+
+            job = self.agent.normalize_job(raw_job)
+
+            title_match = self.agent.match_job_title(
+                job["job_title"]
+            )
+
+            unique_key = (
+                job["job_id"]
+                or job["application_url"]
+            )
+
+            print("Job Title:", repr(job["job_title"]))
+            print("Company:", repr(job["company"]))
+            print("Location:", repr(job["location"]))
+            print("Category:", repr(job["category"]))
+
+            print(
+                "Employment Type:",
+                repr(job["employment_type"])
+            )
+
+            print(
+                "Published Salary:",
+                repr(
+                    job["salary_raw"]
+                    or "Not disclosed"
+                )
+            )
+
+            print(
+                "Title Match:",
+                title_match
+            )
+
+            if not title_match:
+
+                rejected += 1
+
+                print("Result: REJECTED")
+                print("Reason: Job title not matched")
+
+            elif not unique_key:
+
+                rejected += 1
+
+                print("Result: REJECTED")
+                print("Reason: Missing job identifier")
+
+            elif unique_key in seen_jobs:
+
+                rejected += 1
+
+                print("Result: REJECTED")
+                print("Reason: Duplicate opportunity")
+
+            else:
+
+                seen_jobs.add(unique_key)
+                accepted += 1
+
+                print("Result: DISCOVERY MATCH")
+
+        print("\n" + "=" * 60)
+        print("DIAGNOSTIC SUMMARY")
+        print("=" * 60)
+
+        print("Total Retrieved:", len(self.raw_jobs))
+        print("Discovery Matches:", accepted)
+        print("Rejected Jobs:", rejected)
+
+        self.assertEqual(
+            accepted + rejected,
+            len(self.raw_jobs)
+        )
+
+        self.assertEqual(
+            accepted,
+            len(self.matched_jobs)
+        )
+
+    # ======================================
+    # MATCHED JOB SUMMARY
+    # ======================================
+
     def test_discovery_summary(self):
 
         print("\nJOB DISCOVERY SUMMARY")
+
+        if not self.matched_jobs:
+
+            print("No matching opportunities found.")
 
         for job in self.matched_jobs[:10]:
 
@@ -147,11 +284,13 @@ class TestLiveJobDiscovery(unittest.TestCase):
             print("Title:", job["job_title"])
             print("Company:", job["company"])
             print("Location:", job["location"])
+
             print(
                 "Salary:",
                 job["salary_raw"]
                 or "Not disclosed"
             )
+
             print(
                 "Application:",
                 job["application_url"]
