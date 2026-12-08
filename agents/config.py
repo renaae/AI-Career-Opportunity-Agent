@@ -111,18 +111,9 @@ TARGET_JOB_TITLES = [
     "Manufacturing Product Manager",
     "Supply Chain Program Manager",
 
-    # Leadership
-    "Director of AI Transformation",
-    "Director of AI Product Management",
-    "Director of Technical Program Management",
-    "Director of Cybersecurity",
-    "Director of AI Governance",
-    "Director of Responsible AI",
-    "Head of AI Product",
-    "Head of AI Governance"
+   
 ]
-   ]
-
+   
 # ==========================================
 # TARGET PROFESSIONAL SKILLS
 # ==========================================
@@ -166,9 +157,7 @@ TARGET_EXPERIENCE_LEVELS = [
     "Lead",
     "Principal",
     "Manager",
-    "Director",
-    "Vice President",
-    "Executive"
+   
 ]
 
 # ==========================================
